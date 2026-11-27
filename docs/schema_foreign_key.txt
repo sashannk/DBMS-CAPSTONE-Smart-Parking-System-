@@ -1,0 +1,46 @@
+sql> SELECT TABLE_NAME, COLUMN_NAME, CONSTRAINT_NAME, REFERENCED_TABLE_NAME,
+       REFERENCED_COLUMN_NAME
+FROM INFORMATION_SCHEMA.KEY_COLUMN_USAGE
+WHERE TABLE_SCHEMA = 'smart_parking_capstone'
+ORDER BY TABLE_NAME, CONSTRAINT_NAME, ORDINAL_POSITION LIMIT 0, 1001;
++------------------+---------------------+-------------------------------+-----------------------+------------------------+
+| TABLE_NAME       | COLUMN_NAME         | CONSTRAINT_NAME               | REFERENCED_TABLE_NAME | REFERENCED_COLUMN_NAME |
++------------------+---------------------+-------------------------------+-----------------------+------------------------+
+| parking_sessions | checked_in_by       | fk_session_checkin_user       | users                 | user_id                |
+| parking_sessions | checked_out_by      | fk_session_checkout_user      | users                 | user_id                |
+| parking_sessions | reservation_id      | fk_session_reservation        | reservations          | reservation_id         |
+| parking_sessions | slot_id             | fk_session_slot               | parking_slots         | slot_id                |
+| parking_sessions | vehicle_id          | fk_session_vehicle            | vehicles              | vehicle_id             |
+| parking_sessions | session_id          | PRIMARY                       | null                  | null                   |
+| parking_slots    | zone_id             | fk_slots_zone                 | parking_zones         | zone_id                |
+| parking_slots    | slot_id             | PRIMARY                       | null                  | null                   |
+| parking_slots    | zone_id             | uq_slots_zone_code            | null                  | null                   |
+| parking_slots    | slot_code           | uq_slots_zone_code            | null                  | null                   |
+| parking_zones    | zone_id             | PRIMARY                       | null                  | null                   |
+| parking_zones    | zone_code           | uq_zones_code                 | null                  | null                   |
+| payments         | reservation_id      | fk_payment_reservation        | reservations          | reservation_id         |
+| payments         | session_id          | fk_payment_session            | parking_sessions      | session_id             |
+| payments         | payment_id          | PRIMARY                       | null                  | null                   |
+| payments         | provider_reference  | uq_payment_provider_reference | null                  | null                   |
+| reservations     | slot_id             | fk_reservation_slot           | parking_slots         | slot_id                |
+| reservations     | user_id             | fk_reservation_user           | users                 | user_id                |
+| reservations     | vehicle_id          | fk_reservation_vehicle        | vehicles              | vehicle_id             |
+| reservations     | reservation_id      | PRIMARY                       | null                  | null                   |
+| roles            | role_id             | PRIMARY                       | null                  | null                   |
+| roles            | role_name           | uq_roles_name                 | null                  | null                   |
+| users            | role_id             | fk_users_role                 | roles                 | role_id                |
+| users            | user_id             | PRIMARY                       | null                  | null                   |
+| users            | email               | uq_users_email                | null                  | null                   |
+| vehicles         | user_id             | fk_vehicles_user              | users                 | user_id                |
+| vehicles         | vehicle_id          | PRIMARY                       | null                  | null                   |
+| vehicles         | registration_number | uq_vehicles_registration      | null                  | null                   |
+| violations       | recorded_by         | fk_violation_recorder         | users                 | user_id                |
+| violations       | session_id          | fk_violation_session          | parking_sessions      | session_id             |
+| violations       | vehicle_id          | fk_violation_vehicle          | vehicles              | vehicle_id             |
+| violations       | violation_id        | PRIMARY                       | null                  | null                   |
+| visitor_passes   | host_user_id        | fk_pass_host                  | users                 | user_id                |
+| visitor_passes   | zone_id             | fk_pass_zone                  | parking_zones         | zone_id                |
+| visitor_passes   | visitor_pass_id     | PRIMARY                       | null                  | null                   |
+| visitor_passes   | pass_code           | uq_visitor_pass_code          | null                  | null                   |
++------------------+---------------------+-------------------------------+-----------------------+------------------------+
+OK, 36 records retrieved in 4.083ms
